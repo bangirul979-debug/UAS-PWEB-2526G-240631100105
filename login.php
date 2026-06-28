@@ -13,7 +13,7 @@ if(isset($_POST['login'])){
     $username = $_POST['username'];
     $password = $_POST['password'];
 
-    if($username == "admin" && $password == "silfi123"){
+    if($username == "admin" && $password == "irul123"){
 
         $_SESSION['login'] = true;
         $_SESSION['username'] = $username;
@@ -33,103 +33,121 @@ if(isset($_POST['login'])){
 <head>
 
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Login - Sistem Pendataan Mahasiswa</title>
+<title>Login SIAKAD</title>
 
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
 
 <style>
 
-*{
-    font-family: 'Segoe UI', sans-serif;
-}
-
 body{
-    min-height:100vh;
-    background: linear-gradient(
-        135deg,
-        #4f46e5,
-        #7c3aed,
-        #2563eb
-    );
+    margin:0;
+    height:100vh;
     display:flex;
-    justify-content:center;
-    align-items:center;
+    font-family:'Segoe UI',sans-serif;
+    background:#0f172a;
 }
 
-.login-card{
-
-    width:420px;
-
-    background:rgba(255,255,255,0.15);
-
-    backdrop-filter:blur(15px);
-
-    border:1px solid rgba(255,255,255,0.2);
-
-    border-radius:25px;
-
-    padding:35px;
-
-    box-shadow:
-    0 20px 40px rgba(0,0,0,0.2);
-
+/* LEFT SIDE */
+.left{
+    flex:1;
+    background:linear-gradient(135deg,#1d4ed8,#2563eb,#60a5fa);
     color:white;
-}
-
-.logo{
-
-    width:90px;
-    height:90px;
-
-    margin:auto;
-
-    border-radius:50%;
-
-    background:white;
-
     display:flex;
-    align-items:center;
+    flex-direction:column;
     justify-content:center;
-
-    font-size:40px;
-
-    color:#4f46e5;
+    align-items:center;
+    padding:40px;
 }
 
-.form-control{
-
-    border-radius:12px;
-    padding:12px;
+.left h1{
+    font-size:42px;
+    font-weight:800;
 }
 
-.btn-login{
+.left p{
+    opacity:.9;
+    margin-top:10px;
+    text-align:center;
+    max-width:300px;
+}
 
+.left i{
+    font-size:80px;
+    margin-bottom:20px;
+    opacity:.9;
+}
+
+/* RIGHT SIDE */
+.right{
+    flex:1;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#f1f5f9;
+}
+
+/* LOGIN CARD */
+.login-box{
+    width:380px;
     background:white;
+    border-radius:20px;
+    padding:35px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.1);
+}
 
-    color:#4f46e5;
+/* ICON */
+.logo{
+    width:70px;
+    height:70px;
+    background:#2563eb;
+    color:white;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:35px;
+    margin:auto;
+    margin-bottom:15px;
+}
 
-    font-weight:bold;
-
-    border:none;
-
+/* INPUT */
+.form-control{
     border-radius:12px;
-
     padding:12px;
+}
+
+.form-control:focus{
+    border:2px solid #2563eb;
+    box-shadow:none;
+}
+
+/* BUTTON */
+.btn-login{
+    background:#2563eb;
+    color:white;
+    font-weight:600;
+    border:none;
+    border-radius:12px;
+    padding:12px;
+    transition:.3s;
 }
 
 .btn-login:hover{
+    background:#1d4ed8;
+    transform:translateY(-2px);
+}
 
-    background:#f3f4f6;
-
-    color:#4f46e5;
+/* ERROR */
+.alert{
+    border-radius:12px;
 }
 
 .subtitle{
-    opacity:.8;
+    font-size:13px;
+    color:#64748b;
 }
 
 </style>
@@ -138,68 +156,60 @@ body{
 
 <body>
 
-<div class="login-card">
+<!-- LEFT -->
+<div class="left">
 
-<div class="text-center mb-4">
+<i class="bi bi-mortarboard-fill"></i>
+
+<h1>SIAKAD</h1>
+
+<p>Sistem Informasi Akademik Mahasiswa - Hoirul 4C</p>
+
+</div>
+
+<!-- RIGHT -->
+<div class="right">
+
+<div class="login-box">
+
+<div class="text-center">
 
 <div class="logo">
-<i class="bi bi-mortarboard-fill"></i>
+<i class="bi bi-person-lock"></i>
 </div>
 
-<h2 class="mt-3">
-SIAKAD
-</h2>
+<h4 class="fw-bold">Login Admin</h4>
 
-<p class="subtitle">
-Sistem Pendataan Mahasiswa
-</p>
+<p class="subtitle">Masukkan akun Anda</p>
 
 </div>
 
+<!-- ERROR -->
 <?php if($error != ""){ ?>
-
-<div class="alert alert-danger">
+<div class="alert alert-danger text-center mt-3">
 <?= $error; ?>
 </div>
-
 <?php } ?>
 
-<form method="POST">
+<form method="POST" class="mt-3">
 
 <div class="mb-3">
 
-<label class="form-label">
-Username
-</label>
+<label class="form-label">Username</label>
 
-<input
-type="text"
-name="username"
-class="form-control"
-placeholder="Masukkan Username"
-required>
+<input type="text" name="username" class="form-control" placeholder="admin" required>
 
 </div>
 
 <div class="mb-3">
 
-<label class="form-label">
-Password
-</label>
+<label class="form-label">Password</label>
 
-<input
-type="password"
-name="password"
-class="form-control"
-placeholder="Masukkan Password"
-required>
+<input type="password" name="password" class="form-control" placeholder="••••••••" required>
 
 </div>
 
-<button
-type="submit"
-name="login"
-class="btn btn-login w-100">
+<button type="submit" name="login" class="btn btn-login w-100">
 
 <i class="bi bi-box-arrow-in-right"></i>
 Login
@@ -207,12 +217,6 @@ Login
 </button>
 
 </form>
-
-<div class="text-center mt-4">
-
-<small>
-Siti Lutfia Wardani
-</small>
 
 </div>
 
